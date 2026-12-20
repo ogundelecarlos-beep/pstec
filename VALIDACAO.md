@@ -258,3 +258,49 @@ Edge headless via DevTools Protocol (script de verificação temporário, a part
 - Toque real (arrastar a faixa no celular) não testado em aparelho físico; o arrasto usa Pointer Events e `touch-action: pan-y`.
 - `next build` passou (19 páginas estáticas). Lighthouse não foi executado nesta rodada.
 - Capturas de página inteira com animação de entrada deixam as seções abaixo da dobra em branco (efeito da captura, não do site). As capturas foram feitas com movimento reduzido.
+
+# Catálogo com as 12 peças da PSTEC (08/12/2026)
+
+## Verificações executadas
+
+- `npx tsc --noEmit`: sem erros.
+- `npx next build`: compilado; 25 páginas estáticas, incluindo as 12 fichas `/produtos/[slug]`. (O comando terminou uma vez com um aviso do Next.js sobre vulnerabilidade conhecida da versão instalada; ao repetir, concluiu sem erro.)
+- Capturas no Edge headless (`scripts/capture.mjs`, 1366 px): home (slider com as peças), `/produtos` (12 itens, 6 filtros de família), ficha 06 (especificações + vista explodida) e ficha 04 (campo de aplicação pendente).
+- Peças largas (03 e 04) aparecem inteiras nos cards e no slider (`object-fit: contain`).
+
+## Limitações
+
+- Textos transcritos da lista enviada; nenhum campo foi completado por conta própria. Peça 04 com descrição truncada.
+- Não verificado em dispositivo móvel real nem em leitor de tela nesta rodada.
+
+# Versão final sem avisos de protótipo (08/12/2026)
+
+- `tsc --noEmit` sem erros; `next build` gerou 23 páginas (Estrutura e Qualidade fora do build; `/estrutura` responde 404).
+- Capturas no Edge headless: home, ficha 07, contato (endereço, telefone e e-mail clicáveis, sem selos), serviços e empresa — nenhum aviso de protótipo visível.
+- `robots.txt` agora libera a indexação.
+- Não testado: abrir o e-mail pelo formulário em celular real; mapa do Google com o endereço sem número.
+
+# Catálogo consolidado — 20/12/2026
+
+## Verificações executadas
+
+| Verificação | Resultado |
+|---|---|
+| `npm run media` | Concluído: 8 PNGs convertidos em WebP de 1254 × 1254 sem recortes; 5 variantes antigas também regeneradas (sem alteração nos arquivos) |
+| Duplicata do suporte de cobre | SHA-256 idêntico; somente o PNG sem `(1)` foi importado |
+| `npm run typecheck` | Concluído sem erros |
+| Verificação de dados e arquivos com Node/sharp | 12 peças com slugs únicos, 4 placeholders sem URL, 3 vistas explodidas completas, códigos 02/03 presentes, trecho “e dois” da 04 preservado, 11 mídias referenciadas com caminhos existentes e dimensões correspondentes |
+| `npm run build` | Concluído com código 0: 23 páginas estáticas, incluindo as 12 fichas do catálogo |
+| HTML estático gerado | 12 fichas com nomes e avisos; placeholders 01–04; bloco de vistas 05–07; catálogo com 12 resultados |
+
+### Correções necessárias para a compilação local
+
+- A primeira compilação não conseguiu baixar Inter pelo Google Fonts. A mesma fonte variável Latin (100–900), obtida do cache do build anterior, foi hospedada localmente com licença SIL OFL. Não houve troca de família tipográfica.
+- O segundo build compilou e passou no TypeScript, mas o ambiente Windows retornou EPERM ao escrever uma pasta da saída `.next`. Após limpar exclusivamente essa saída gerada, o build completo terminou com sucesso.
+
+### Antes do push
+
+- Conferir visualmente `/produtos`, busca pelos códigos 620.712736, 5-02-00799 e ES-240, filtro de famílias, visualização rápida e fichas 01–12 em desktop e celular. As interações não foram exercitadas em navegador nesta rodada; a compilação e os dados foram verificados.
+- Confirmar imagens de apoio existentes 05–07 e recebidas 08, 10 e 11, assim como os materiais, componentes e encaixes ilustrados nas vistas explodidas; ver `PENDENCIAS-PRODUCAO.md` seção 15.
+- Confirmar permissão de divulgação dos códigos/marcações e dos arquivos originais armazenados em `public/`.
+- Conferir `git status` no clone efetivamente vinculado ao GitHub/Vercel. A pasta recebida em Downloads não tinha `.git` visível; as alterações foram validadas em uma cópia de trabalho, sem commit nem push.

@@ -1,6 +1,6 @@
 # Inventário de mídias — Protótipo PSTEC
 
-Atualizado em 23/10/2026. Toda mídia não aprovada exibe rótulo **visível junto da imagem** (não apenas no `alt` ou no nome do arquivo).
+Atualizado em 20/12/2026 para o catálogo de 12 peças. As entradas anteriores são preservadas como registro do protótipo; a lista atual do catálogo está na última seção.
 
 Legenda de status: `briefing` · `referencia_publica_nao_validada` · `proposta` · `pendente` · `aprovado`.
 
@@ -61,3 +61,32 @@ Legenda de status: `briefing` · `referencia_publica_nao_validada` · `proposta`
 | `shunt-silhueta` | Hero (máscara do reflexo) | `public/media/mascaras/shunt-silhueta.svg` | Máscara técnica | — | não visível | — | Regerar se a geometria mudar |
 | `facility-concept` | Home e /estrutura | `src/components/art/FacilityArt.tsx` | Ilustração conceitual de célula de produção | proposta | “Ilustração conceitual — não retrata as instalações da PSTEC” | Não — não demonstra posse de equipamentos | Foto real ampla de uma área da PSTEC; reposicionar `x`/`y` em `src/content/facility.ts` |
 | `facility-points` (5) | idem | `src/content/facility.ts` | Textos + `media: null` | pendente | “Foto ou vídeo real em preparação” | Textos explicam a representação | Foto/vídeo por ponto, com legenda aprovada |
+
+## Catálogo consolidado (20/12/2026)
+
+Origens: `public/media/fotos-originais/`; variantes: `public/media/fotos/pecas/`. Os oito PNGs nomeados têm 1254 × 1254 px e são convertidos por `npm run media` (WebP q88, sem recorte ou ampliação). O responsável técnico da PSTEC deve confirmar conteúdo, correspondência e autorização de publicação. Textos alternativos em `src/content/products.ts`.
+
+| Peça | Origem | Variante WebP | Status / rótulo visível |
+|---|---|---|---|
+| 01 | Não enviada | — | Foto pendente — placeholder, sem URL |
+| 02 | Não enviada | — | Foto pendente — placeholder, sem URL |
+| 03 | Não enviada | — | Foto pendente — placeholder, sem URL |
+| 04 | Não enviada | — | Foto pendente — placeholder, sem URL |
+| 05 | WebP pré-existente (imagem 4 anterior) | `esfera-anticorona.webp` | Imagem de apoio — a confirmar |
+| 05 | `Esfera Anticorona_ Vista Explodida.png` | `esfera-anticorona-vista-explodida.webp` | Vista explodida ilustrativa |
+| 06 | WebP pré-existente (imagem 5 anterior) | `eixo-alavanca-acionamento.webp` | Imagem de apoio — a confirmar |
+| 06 | `Peça 06_ Eixo com Alavanca.png` | `eixo-alavanca-acionamento-vista-explodida.webp` | Vista explodida ilustrativa |
+| 07 | WebP pré-existente (imagem 6 anterior) | `contato-garra-base-roscada.webp` | Imagem de apoio — a confirmar |
+| 07 | `Contato Elétrico Tipo Garra_ Vista Explodida.png` | `contato-garra-base-roscada-vista-explodida.webp` | Vista explodida ilustrativa |
+| 08 | `Presilhas metálicas em múltiplas vistas.png` | `lamina-elastica-contato.webp` | Imagem de apoio — a confirmar |
+| 09 | `Conector flexível de cobre laminado em S.png` | `conexao-flexivel-laminada.webp` | Imagem recebida — validação técnica pendente |
+| 10 | `Suporte de Cobre Usinado em Estúdio.png` | `placa-condutora-recortes.webp` | Imagem de apoio — a confirmar |
+| 11 | `Conector metálico curvo com quatro furos.png` | `conexao-compensacao-dilatacao.webp` | Imagem de apoio — a confirmar |
+| 12 | `Conector de barramento laminado em S.png` | `conexao-laminada-s.webp` | Imagem recebida — validação técnica pendente |
+
+- `Suporte de Cobre Usinado em Estúdio (1).png`: não importado, SHA-256 igual ao arquivo sem sufixo (`38c70be3a712fdf73c33209ff4f0ab275074c6fd8b0caf56f81a329dcf216bb7`).
+- Os antigos WebP 01–04 não são usados. Os três WebP principais 05–07 foram preservados; os respectivos originais da rodada anterior não foram encontrados neste projeto e não são regenerados pelo script atual.
+- As especificações impressas nas vistas explodidas podem divergir das imagens principais e não constituem desenho técnico aprovado. A ficha usa os componentes principais do briefing consolidado.
+- Fonte Inter variável (Latin): `src/app/fonts/inter-latin.woff2`, copiada sem alteração do cache do build anterior. Licença SIL OFL: `public/media/fonts/OFL-Inter.txt` (Google Fonts / Inter Project Authors).
+
+As 5 fotos antigas em `public/media/fotos/*.webp` não são mais usadas pelo site.
