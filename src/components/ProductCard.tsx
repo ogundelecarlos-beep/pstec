@@ -23,7 +23,7 @@ export function ProductCard({
   return (
     <article className="showcase">
       <div className="showcase__stage">
-        {product.image.src && product.image.kind !== 'foto-real-aprovada' && (
+        {product.image.src && product.image.kind === 'ilustracao' && (
           <span className="media__label badge badge--dark">
             <Icon name="image" />
             {product.image.label}

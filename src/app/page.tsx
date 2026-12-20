@@ -78,9 +78,6 @@ export default function Home() {
             }
           />
           <ProductCatalog products={products.filter((p) => p.image.src !== null).slice(0, 4)} families={families} showFilters={false} headingLevel="h3" gridClass="grid--4" />
-          <p className="action-note" style={{ marginTop: 20 }}>
-            Imagens enviadas pela PSTEC. Nomes técnicos, materiais e aplicações ainda em confirmação.
-          </p>
         </div>
       </section>
 

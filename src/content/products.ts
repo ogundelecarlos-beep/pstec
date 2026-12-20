@@ -58,20 +58,21 @@ export const families: ProductFamily[] = [
 
 const given = <T,>(value: T): Field<T> => ({ value, status: 'briefing', source: SOURCE });
 
-const pending = <T,>(note = 'Sob consulta — a confirmar pela PSTEC'): Field<T> => ({
+const pending = <T,>(note = 'Sob consulta'): Field<T> => ({
   value: null,
   status: 'pendente',
   note,
 });
 
-const photo = (slug: string, width: number, height: number, alt: string, label = 'Imagem recebida'): MediaAsset => ({
+const photo = (slug: string, width: number, height: number, alt: string): MediaAsset => ({
   id: `photo-${slug}`,
   src: `/media/fotos/pecas/${slug}.webp`,
   width,
   height,
   alt,
   kind: 'foto-real-provisoria',
-  label,
+  label: 'Imagem de referência',
+  caption: 'Imagem de referência.',
 });
 
 const awaitingPhoto = (slug: string, name: string): MediaAsset => ({
@@ -79,9 +80,9 @@ const awaitingPhoto = (slug: string, name: string): MediaAsset => ({
   src: null,
   width: 1254,
   height: 1254,
-  alt: `Foto de ${name} pendente`,
+  alt: `Imagem de ${name} indisponível`,
   kind: 'placeholder',
-  label: 'Foto pendente',
+  label: 'Imagem indisponível',
 });
 
 const exploded = (
@@ -100,7 +101,7 @@ const exploded = (
     alt,
     kind: 'ilustracao',
     label: 'Vista explodida ilustrativa',
-    caption: 'Representação ilustrativa; composição, material e encaixes sujeitos à validação da PSTEC. Não é desenho técnico aprovado.',
+    caption: 'Representação esquemática do conjunto, sem escala.',
   },
   components,
   materialNote,
@@ -111,8 +112,8 @@ const exploded = (
 /** Campos que nenhuma peça trouxe na lista. */
 const notInformed = {
   dimensions: pending<string>('Dimensões sob consulta'),
-  finish: pending<string>('Acabamento a confirmar'),
-  technicalDocument: pending<string>('Documento técnico não disponível'),
+  finish: pending<string>('Acabamento sob consulta'),
+  technicalDocument: pending<string>('Documento técnico sob consulta'),
 };
 
 export const products: Product[] = [
@@ -125,7 +126,7 @@ export const products: Product[] = [
     summary: 'Alojamento, sustentação e fixação de componentes mecânicos e eletromecânicos.',
     description:
       'Carcaça metálica com estrutura soldada, flanges usinadas e furações destinadas à montagem e integração de componentes em equipamentos industriais.',
-    image: photo('carcaca-flangeada-aluminio', 1400, 933, 'Carcaça flangeada de alumínio', 'Imagem de apoio — a confirmar'),
+    image: photo('carcaca-flangeada-aluminio', 1400, 933, 'Carcaça flangeada de alumínio'),
     materials: given(['Alumínio']),
     function: given('Alojamento, sustentação e fixação de componentes mecânicos e eletromecânicos.'),
     features: given(['Estrutura soldada', 'Flanges usinadas', 'Furações para montagem e integração de componentes']),
@@ -144,7 +145,7 @@ export const products: Product[] = [
     summary: 'Conexão elétrica entre dois pontos, garantindo a continuidade do circuito.',
     description:
       'Conexão metálica composta por duas lâminas condutoras sobrepostas, com corpo levemente curvado e extremidades dobradas para integração aos pontos de contato elétrico.',
-    image: photo('conexao-jumper', 1400, 1400, 'Conexão jumper', 'Imagem de apoio — a confirmar'),
+    image: photo('conexao-jumper', 1400, 1400, 'Conexão jumper'),
     marking: given('Código de identificação 620.712736 · código adicional 5-02-00799'),
     materials: given(['Cobre']),
     function: given('Estabelecer a conexão elétrica entre dois pontos, permitindo a passagem de corrente e garantindo a continuidade do circuito.'),
@@ -167,7 +168,7 @@ export const products: Product[] = [
     summary: 'Conduz corrente entre componentes permitindo movimentações mecânicas e absorção de vibrações.',
     description:
       'Condutor flexível composto por fios metálicos encordoados, com terminais tipo olhal e um furo de fixação em cada extremidade.',
-    image: photo('conexao-flexivel-cordoalha', 1400, 416, 'Conexão flexível de cordoalha', 'Imagem de apoio — a confirmar'),
+    image: photo('conexao-flexivel-cordoalha', 1400, 416, 'Conexão flexível de cordoalha'),
     marking: given('Marcação do terminal: ES-240'),
     materials: given(['Cobre estanhado']),
     function: given('Conduzir corrente elétrica entre componentes, permitindo movimentações mecânicas e absorção de vibrações.'),
@@ -185,14 +186,14 @@ export const products: Product[] = [
     family: 'conexoes',
     category: 'Conexões e condutores elétricos',
     summary: 'Continuidade elétrica entre componentes, acomodando vibrações, movimentações e dilatações térmicas.',
-    // A descrição recebida termina em “e dois”; conservar o trecho sem completar por inferência.
+    // O original recebido termina em “e dois” (incompleto); a descrição pública usa só a parte completa. A pendência continua registrada internamente.
     description:
-      'Condutor flexível constituído por fios metálicos trançados, com terminais planos prensados e dois [INCOMPLETO — pendente de confirmação].',
-    image: photo('conexao-flexivel-malha-trancada', 1400, 426, 'Conexão flexível de malha trançada', 'Imagem de apoio — a confirmar'),
+      'Condutor flexível constituído por fios metálicos trançados, com terminais planos prensados.',
+    image: photo('conexao-flexivel-malha-trancada', 1400, 426, 'Conexão flexível de malha trançada'),
     materials: given(['Cobre estanhado']),
     function: given('Garantir a continuidade elétrica entre componentes, acomodando vibrações, movimentações mecânicas e dilatações térmicas.'),
     features: given(['Fios metálicos trançados', 'Terminais planos prensados']),
-    applications: pending('Aplicação não informada — a confirmar pela PSTEC'),
+    applications: pending('Aplicação sob consulta'),
     ...notInformed,
     reviewNote: 'Texto cortado após “e dois”; aguardar confirmação da PSTEC para completar a descrição e a aplicação.',
     status: 'briefing',
@@ -207,7 +208,7 @@ export const products: Product[] = [
     summary: 'Distribui o campo elétrico de forma mais uniforme e minimiza o efeito corona em alta tensão.',
     description:
       'Componente metálico constituído por uma estrutura esférica, haste tubular com furações e base circular de geometria arredondada.',
-    image: photo('esfera-anticorona', 1254, 1254, 'Imagem de apoio da esfera anticorona metálica', 'Imagem de apoio — a confirmar'),
+    image: photo('esfera-anticorona', 1254, 1254, 'Esfera anticorona metálica'),
     exploded: exploded(
       'esfera-anticorona',
       'Vista explodida ilustrativa da esfera anticorona: esfera, haste tubular e base de fixação',
@@ -237,10 +238,10 @@ export const products: Product[] = [
     family: 'acionamento',
     category: 'Componentes mecânicos de acionamento',
     probableFunction: true,
-    summary: 'Função provável: transmitir movimentos mecânicos e torque para o acionamento de mecanismos.',
+    summary: 'Componente destinado a aplicações de transmissão de movimento e torque no acionamento de mecanismos.',
     description:
       'Conjunto metálico composto por corpo cilíndrico com furações de fixação, acoplamento transversal e haste curva com extremidade usinada.',
-    image: photo('eixo-alavanca-acionamento', 1254, 1254, 'Imagem de apoio do eixo com alavanca de acionamento', 'Imagem de apoio — a confirmar'),
+    image: photo('eixo-alavanca-acionamento', 1254, 1254, 'Eixo com alavanca de acionamento'),
     exploded: exploded(
       'eixo-alavanca-acionamento',
       'Vista explodida ilustrativa do eixo com alavanca: eixo cilíndrico, acoplamento e alavanca de acionamento',
@@ -270,10 +271,10 @@ export const products: Product[] = [
     family: 'contatos',
     category: 'Contatos e conexões elétricas',
     probableFunction: true,
-    summary: 'Função provável: receber e estabelecer contato com um componente condutor, permitindo a passagem de corrente.',
+    summary: 'Componente para aplicações de contato elétrico entre elementos condutores.',
     description:
       'Componente metálico formado por uma garra com duas lâminas paralelas, abertura central alongada e base cilíndrica com rosca externa para montagem e fixação.',
-    image: photo('contato-garra-base-roscada', 1254, 1254, 'Imagem de apoio do contato tipo garra com base roscada', 'Imagem de apoio — a confirmar'),
+    image: photo('contato-garra-base-roscada', 1254, 1254, 'Contato tipo garra com base roscada'),
     exploded: exploded(
       'contato-garra-base-roscada',
       'Vista explodida ilustrativa do contato tipo garra: garra de contato e base roscada de fixação',
@@ -303,10 +304,10 @@ export const products: Product[] = [
     family: 'contatos',
     category: 'Componentes de contato e acionamento eletromecânico',
     probableFunction: true,
-    summary: 'Função provável: exercer pressão elástica, auxiliar o encaixe e manter o contato ou a retenção entre componentes.',
+    summary: 'Elemento para aplicações de pressão elástica, encaixe, contato e retenção entre componentes.',
     description:
       'Componente fabricado em lâmina metálica conformada em formato de U, com extremidade de engate, torção intermediária e furações para fixação.',
-    image: photo('lamina-elastica-contato', 1254, 1254, 'Imagem de apoio de presilhas metálicas em múltiplas vistas', 'Imagem de apoio — a confirmar'),
+    image: photo('lamina-elastica-contato', 1254, 1254, 'Presilhas metálicas em múltiplas vistas'),
     materials: given(['Aço inoxidável ou liga metálica com propriedades elásticas']),
     function: given('Exercer pressão elástica, auxiliar no encaixe e manter o contato ou a retenção entre componentes de um mecanismo.'),
     features: given(['Lâmina conformada em U', 'Extremidade de engate', 'Torção intermediária', 'Furações para fixação']),
@@ -353,10 +354,10 @@ export const products: Product[] = [
     family: 'barramentos',
     category: 'Barramentos e componentes condutores elétricos',
     probableFunction: true,
-    summary: 'Função provável: conduzir corrente e integrar componentes em conjuntos elétricos industriais.',
+    summary: 'Componente para condução elétrica e integração de conjuntos industriais.',
     description:
       'Placa metálica conformada, com curvatura longitudinal, uma abertura circular fechada, dois recortes circulares abertos e quatro furos de fixação.',
-    image: photo('placa-condutora-recortes', 1254, 1254, 'Imagem de apoio de suporte de cobre com recortes e furos, em estúdio', 'Imagem de apoio — a confirmar'),
+    image: photo('placa-condutora-recortes', 1254, 1254, 'Suporte de cobre com recortes e furos, em estúdio'),
     materials: given(['Cobre']),
     function: given('Conduzir corrente elétrica e permitir a integração de componentes em conjuntos elétricos industriais.'),
     features: given([
@@ -383,10 +384,10 @@ export const products: Product[] = [
     family: 'conexoes',
     category: 'Conexões e barramentos elétricos',
     probableFunction: true,
-    summary: 'Função provável: garantir a continuidade elétrica entre componentes, compensando pequenas movimentações e dilatações térmicas.',
+    summary: 'Conexão destinada a aplicações de continuidade elétrica com compensação de pequenas movimentações e dilatações térmicas.',
     description:
       'Conexão metálica com curvatura central elevada e terminais planos, contendo dois furos de fixação dispostos diagonalmente em cada extremidade, totalizando quatro furos.',
-    image: photo('conexao-compensacao-dilatacao', 1254, 1254, 'Imagem de apoio de conector metálico curvo com quatro furos', 'Imagem de apoio — a confirmar'),
+    image: photo('conexao-compensacao-dilatacao', 1254, 1254, 'Conector metálico curvo com quatro furos'),
     materials: given(['Cobre com acabamento estanhado']),
     function: given('Estabelecer a continuidade elétrica entre componentes, permitindo a compensação de pequenas movimentações e dilatações térmicas.'),
     features: given(['Curvatura central elevada', 'Terminais planos', 'Dois furos em diagonal por extremidade (quatro no total)']),

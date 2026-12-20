@@ -76,7 +76,7 @@ export function MediaFigure({
 }) {
   return (
     <figure className={`media${contain ? ' media--contain' : ''} ${className}`}>
-      {media.src && media.kind !== 'foto-real-aprovada' && (
+      {media.src && media.kind === 'ilustracao' && (
         <span className="media__label badge badge--dark">
           <Icon name={media.kind === 'ilustracao' ? 'image' : 'info'} />
           {media.label}

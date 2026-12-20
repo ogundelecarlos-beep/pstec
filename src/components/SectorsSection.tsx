@@ -39,7 +39,7 @@ export function SectorsSection({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 
           ))}
         </ol>
         <p className="sectors-note">
-          Desenhos ilustrativos.
+          Representação dos setores produtivos.
         </p>
       </div>
     </section>

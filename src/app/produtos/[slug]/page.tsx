@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Icon } from '@/components/Icon';
 import { ProductCatalog } from '@/components/ProductCatalog';
-import { MediaFigure, Notice, PageHero } from '@/components/ui';
+import { MediaFigure, PageHero } from '@/components/ui';
 import { families, familyName, getProduct, products } from '@/content/products';
 import { company, isApproved, siteUrl } from '@/content/site';
 import type { Field } from '@/content/types';
@@ -58,10 +58,10 @@ export default async function ProductPage({ params }: Props) {
   type FilledRow = [string, Field<string | string[]> & { value: string | string[] }];
   const allSpecs: Row[] = [
     ...(product.marking ? [['Código / marcação', product.marking] as [string, Field<string>]] : []),
-    ['Material provável', product.materials],
-    [product.probableFunction ? 'Função provável' : 'Função', product.function],
+    ['Material de referência', product.materials],
+    [product.probableFunction ? 'Função prevista' : 'Função', product.function],
     ['Características', product.features],
-    ['Aplicações prováveis', product.applications],
+    ['Possíveis aplicações', product.applications],
     ['Dimensões', product.dimensions],
     ['Acabamento', product.finish],
     ['Documento técnico', product.technicalDocument],
@@ -101,8 +101,6 @@ export default async function ProductPage({ params }: Props) {
               <p>{product.description}</p>
             </div>
 
-            <Notice title="Validação técnica pendente">{product.reviewNote}</Notice>
-
             <div>
               <h2 style={{ marginBottom: 16 }}>Especificações</h2>
               <table className="spec-table">
@@ -116,7 +114,7 @@ export default async function ProductPage({ params }: Props) {
                   ))}
                 </tbody>
               </table>
-              {product.applications.value === null && <p className="hint" style={{ marginTop: 12 }}>{product.applications.note}</p>}
+              <p className="hint" style={{ marginTop: 12 }}>Para especificações finais, dimensões e adequação à sua aplicação, consulte a equipe técnica.</p>
             </div>
 
             {product.exploded && (
@@ -138,7 +136,7 @@ export default async function ProductPage({ params }: Props) {
                     <dl className="exploded__specs">
                       <dt>Material indicado na vista</dt><dd>{product.exploded.materialNote}</dd>
                       <dt>Função</dt><dd>{product.exploded.function}</dd>
-                      <dt>Aplicação provável</dt><dd>{product.exploded.application}</dd>
+                      <dt>Possíveis aplicações</dt><dd>{product.exploded.application}</dd>
                     </dl>
                   </div>
                 </div>

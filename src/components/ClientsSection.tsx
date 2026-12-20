@@ -1,5 +1,4 @@
 import { publicClients } from '@/content/clients';
-import { Icon } from './Icon';
 import { SectionTitle } from './ui';
 
 /**
@@ -7,10 +6,8 @@ import { SectionTitle } from './ui';
  * aprovados; sem contadores ou depoimentos. Nome em texto até haver logo oficial.
  */
 export function ClientsSection() {
-  const all = publicClients();
-  const anyApproved = all.some((c) => c.approved);
-  // Com ao menos um aprovado, os pendentes saem da grade (sem “Cliente 08”).
-  const clients = anyApproved ? all.filter((c) => c.approved) : all;
+  const clients = publicClients().filter((c) => c.approved);
+  if (clients.length === 0) return null;
 
   return (
     <section className="section" aria-labelledby="clientes">
@@ -18,12 +15,8 @@ export function ClientsSection() {
         <SectionTitle
           id="clientes"
           eyebrow="Referências comerciais"
-          title={anyApproved ? 'Clientes que confiam na PSTEC' : 'Espaço para clientes e referências comerciais — em validação'}
-          lead={
-            anyApproved
-              ? 'Algumas das empresas atendidas pela PSTEC.'
-              : 'As marcas serão exibidas somente após confirmação da relação comercial e autorização de uso de nome e logo.'
-          }
+          title="Clientes que confiam na PSTEC"
+          lead="Algumas das empresas atendidas pela PSTEC."
         />
         <ul className="brand-grid">
           {clients.map((c) => (
@@ -31,20 +24,11 @@ export function ClientsSection() {
               {c.logo ? (
                 <img src={c.logo} alt={c.label} loading="lazy" style={{ maxHeight: 48, width: 'auto' }} />
               ) : (
-                <>
-                  <span className={c.approved ? 'brand-cell__name' : 'brand-cell__mono'}>{c.approved ? c.label : c.label.toUpperCase()}</span>
-                  {!c.approved && <small>Aprovação pendente</small>}
-                </>
+                <span className="brand-cell__name">{c.label}</span>
               )}
             </li>
           ))}
         </ul>
-        {!anyApproved && (
-          <p className="action-note" style={{ marginTop: 16, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-            <Icon name="info" className="inline-icon" />
-            Nenhum depoimento, case, contador ou endosso é exibido. Cada referência depende de confirmação do vínculo e da redação final pela PSTEC.
-          </p>
-        )}
       </div>
     </section>
   );

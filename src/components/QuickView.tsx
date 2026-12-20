@@ -60,7 +60,7 @@ export function QuickView({
 
         <figure style={{ margin: 0, display: 'grid', gap: 8 }}>
           <div className={`zoom-frame${isDrawing ? ' zoom-frame--light' : ''}`}>
-            {media.src && media.kind !== 'foto-real-aprovada' && (
+            {media.src && media.kind === 'ilustracao' && (
               <span className="media__label badge badge--dark" style={{ zIndex: 2 }}>
                 <Icon name="image" />
                 {media.label}
@@ -78,7 +78,6 @@ export function QuickView({
 
         <p style={{ color: 'var(--text-secondary)' }}>{product.description}</p>
         {product.marking?.value && <p><strong>Código / marcação:</strong> {product.marking.value}</p>}
-        <p className="hint"><strong>Validação técnica:</strong> {product.reviewNote}</p>
       </div>
       <div className="drawer__foot">
         <Link href={"/contato#formulario"} className="btn btn--primary btn--block btn--shine">
