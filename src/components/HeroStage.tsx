@@ -14,7 +14,7 @@ const TITLE = ['Componentes e', 'soluções técnicas', 'para transmissão de en
 export function HeroStage() {
   const slides: SlideItem[] = products
     .filter((p) => p.image.kind !== 'ilustracao' && p.image.src)
-    .map((p) => ({ slug: p.slug, name: p.name, family: familyName(p.family), src: p.image.src!, alt: p.image.alt }));
+    .map((p) => ({ slug: p.slug, name: p.name, family: familyName(p.family), src: p.image.src!, alt: p.image.alt, label: p.image.kind !== 'foto-real-aprovada' ? p.image.label : undefined, wide: p.image.width / p.image.height > 1.8 }));
 
   return (
     <section className="hero2 on-dark" aria-labelledby="hero-title">

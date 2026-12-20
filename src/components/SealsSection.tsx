@@ -8,7 +8,7 @@ import { YearsSeal } from './YearsSeal';
  * PSTEC); os demais espaços aguardam os arquivos oficiais dos selos e
  * certificados — nenhum selo de terceiros é desenhado ou presumido.
  */
-const PENDING_SLOTS = 3;
+const PENDING_SLOTS = 0;
 
 export function SealsSection() {
   return (

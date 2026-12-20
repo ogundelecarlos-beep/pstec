@@ -12,7 +12,7 @@ export const flags = {
   /** Formulário em modo demonstração: nada é enviado. */
   demoMode: process.env.NEXT_PUBLIC_DEMO_MODE !== 'false',
   /** Só libere na versão aprovada. Também controla robots.txt e X-Robots-Tag. */
-  allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true',
+  allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
   /**
    * Exibe dados de referência pública (com selo “a confirmar”) enquanto não há
    * dado aprovado. Desligue para mostrar apenas o estado pendente.
@@ -21,7 +21,10 @@ export const flags = {
 };
 
 /** Domínio configurável; sem valor, canonical e sitemap usam o host local. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+).replace(/\/$/, '');
 
 export const company = {
   brand: { value: 'PSTEC', status: 'briefing' } as Field<string>,
@@ -39,29 +42,25 @@ export const company = {
   } as Field<string>,
   /** Tempo de mercado informado pela PSTEC. O ano de fundação não foi informado — não calcular. */
   yearsInMarket: { value: 30, status: 'aprovado', source: CLIENT_REQUEST } as Field<number>,
-  city: { value: 'Franco da Rocha — SP', status: 'briefing' } as Field<string>,
-  street: { value: 'Avenida Pacaembu', status: 'referencia_publica_nao_validada', source: PUBLIC_REF } as Field<string>,
-  number: {
-    value: null,
-    status: 'pendente',
-    note: 'Conflito: página pública indica 383; cadastro externo indica 441. Não escolher sem confirmação.',
-  } as Field<string>,
-  district: { value: 'Sítio Borda da Mata', status: 'referencia_publica_nao_validada', source: PUBLIC_REF } as Field<string>,
-  zip: { value: '07810-000', status: 'referencia_publica_nao_validada', source: PUBLIC_REF } as Field<string>,
+  city: { value: 'Franco da Rocha — SP', status: 'aprovado' } as Field<string>,
+  street: { value: 'Avenida Pacaembu', status: 'aprovado', source: 'Endereço informado pelo usuário em 08/12/2026' } as Field<string>,
+  number: { value: '383', status: 'aprovado', source: 'Endereço informado pelo usuário em 08/12/2026' } as Field<string>,
+  district: { value: 'Sítio Borda da Mata', status: 'aprovado', source: PUBLIC_REF } as Field<string>,
+  zip: { value: '07810-000', status: 'aprovado', source: PUBLIC_REF } as Field<string>,
   /**
    * Endereço completo aprovado. Enquanto null: sem pin exato, sem rota,
    * mapa apenas regional e rotulado como aproximado.
    */
-  approvedAddress: { value: null, status: 'pendente', note: 'Preencher somente após confirmar o número do imóvel.' } as Field<string>,
+  approvedAddress: { value: 'Avenida Pacaembu, 383 - Sítio Borda da Mata, Franco da Rocha - SP, 07810-000', status: 'aprovado', source: 'Endereço informado pelo usuário em 08/12/2026' } as Field<string>,
   email: {
     value: 'vendas@brpstec.com.br',
-    status: 'referencia_publica_nao_validada',
+    status: 'aprovado',
     source: `Conversa de briefing e ${PUBLIC_REF}`,
     note: 'Confirmar antes de produção.',
   } as Field<string>,
   phone: {
     value: '(11) 4780-9783',
-    status: 'referencia_publica_nao_validada',
+    status: 'aprovado',
     source: PUBLIC_REF,
     note: 'Não presumir que seja WhatsApp.',
   } as Field<string>,

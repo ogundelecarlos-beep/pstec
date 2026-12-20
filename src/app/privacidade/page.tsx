@@ -1,57 +1,54 @@
 import type { Metadata } from 'next';
-import { Notice, PageHero } from '@/components/ui';
+import { PageHero } from '@/components/ui';
+import { company } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Privacidade',
-  description: 'Aviso demonstrativo de privacidade do protótipo do site da PSTEC.',
+  description: 'Como o site da PSTEC trata as informações de quem entra em contato.',
   alternates: { canonical: '/privacidade' },
 };
 
 export default function PrivacidadePage() {
+  const email = company.email.value;
   return (
     <>
       <PageHero
         crumbs={[{ href: '/', label: 'Início' }, { label: 'Privacidade' }]}
         eyebrow="Privacidade"
         title="Aviso de privacidade"
-        lead="Texto demonstrativo. Deve ser revisado pela PSTEC e por assessoria jurídica antes da publicação."
+        lead="Como o site da PSTEC — Produtos e Serviços Técnicos trata as informações de quem entra em contato."
       />
       <section className="section">
         <div className="container prose">
-          <Notice>Documento provisório do protótipo — não constitui política oficial da PSTEC.</Notice>
-          <h2>Dados do formulário</h2>
+          <h2>Formulário de contato</h2>
           <p>
-            Nesta versão de demonstração, o formulário de contato apenas valida os campos no seu navegador. Nenhum dado é enviado,
-            armazenado em servidor, registrado em logs ou compartilhado.
-          </p>
-          <p>
-            Quando o envio real for habilitado, serão solicitados somente nome, e-mail, assunto e mensagem (empresa e telefone opcionais),
-            com finalidade exclusiva de responder à solicitação.
+            O formulário não envia nem armazena dados em servidor. Ao clicar em “Enviar mensagem”, o seu próprio aplicativo de e-mail é aberto
+            com a mensagem pronta, e o envio só acontece quando você confirma. As informações (nome, e-mail, mensagem e, se quiser, empresa e
+            telefone) são usadas apenas para responder ao seu contato.
           </p>
           <h2>Serviços externos</h2>
           <ul>
             <li>
-              <strong>Mapa:</strong> carregado de serviço externo (OpenStreetMap ou Google Maps) somente quando você clica em “Carregar mapa”.
-              A partir daí, o provedor pode receber dados técnicos de acesso, conforme a política dele.
+              <strong>Mapa:</strong> carregado do Google Maps somente quando você clica em “Carregar mapa”. A partir daí, o provedor pode receber
+              dados técnicos de acesso, conforme a política dele.
             </li>
             <li>
-              <strong>Links de Maps e WhatsApp:</strong> abrem serviços de terceiros em nova aba, apenas por ação sua.
+              <strong>Links externos:</strong> abrem serviços de terceiros (como o Google Maps) em nova aba, apenas por ação sua.
             </li>
             <li>
               <strong>Fontes:</strong> hospedadas junto com o site, sem requisição a serviço externo durante a navegação.
             </li>
           </ul>
-          <h2>Armazenamento local</h2>
+          <h2>Cookies e armazenamento local</h2>
           <p>
-            O site guarda no armazenamento da sessão do navegador apenas quais seções já foram animadas, para não repetir efeitos. Nenhum
-            cookie de rastreamento ou ferramenta de análise é utilizado nesta versão.
+            O site não usa cookies de rastreamento nem ferramentas de análise. Ele guarda no armazenamento da sessão do navegador apenas quais
+            seções já foram animadas, para não repetir efeitos.
           </p>
-          <h2>Pendências para a versão pública</h2>
-          <ul>
-            <li>Identificação do controlador (razão social e CNPJ) e canal do encarregado de dados.</li>
-            <li>Base legal, prazo de retenção e direitos do titular conforme a LGPD.</li>
-            <li>Inclusão de ferramentas de análise, se houver, com consentimento adequado.</li>
-          </ul>
+          <h2>Contato</h2>
+          <p>
+            Dúvidas sobre este aviso ou sobre seus dados podem ser enviadas para{' '}
+            {email ? <a href={`mailto:${email}`}>{email}</a> : 'os canais da página de contato'}.
+          </p>
         </div>
       </section>
     </>

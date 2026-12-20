@@ -490,3 +490,14 @@ main .section:not(.section--dark):not(.contact-close) { content-visibility: auto
 
 /* Clientes: nome em destaque quando aprovado */
 .brand-cell__name { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 800; letter-spacing: 0.02em; color: var(--brand-blue-dark); }
+
+/* Ficha de peça: listas de especificação e vista explodida (dez/2026) */
+.spec-list { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+.spec-list li::marker { color: var(--accent, #c8102e); }
+.exploded__grid { display: grid; gap: var(--s-4, 24px); grid-template-columns: 1fr; align-items: start; }
+.exploded__title { font-size: var(--text-base, 1rem); margin-bottom: 8px; }
+.exploded__note { margin-top: 12px; color: var(--text-secondary); font-size: var(--text-sm, .875rem); }
+/* Peças muito largas (cordoalha, malha): mostrar inteiras no card */
+.showcase__stage img.is-wide { object-fit: contain; padding: 0 4%; background: #0c1a2d; }
+.photo-frame { background: #0c1a2d; }
+.pslider__card img.is-wide { object-fit: contain; object-position: 50% 40%; padding: 0 6% 30%; background: #0c1a2d; }

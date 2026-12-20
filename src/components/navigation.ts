@@ -3,7 +3,6 @@ export const mainNav = [
   { href: '/empresa', label: 'Empresa' },
   { href: '/produtos', label: 'Produtos' },
   { href: '/servicos', label: 'Serviços' },
-  { href: '/estrutura', label: 'Estrutura' },
   { href: '/contato', label: 'Contato' },
 ] as const;
 

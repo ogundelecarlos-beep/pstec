@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { ContactForm } from '@/components/ContactForm';
 import { ContactLocation } from '@/components/ContactLocation';
 import { PageHero } from '@/components/ui';
-import { flags } from '@/content/site';
+import { company, isApproved } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Contato',
@@ -24,7 +24,7 @@ export default function ContatoPage() {
         <div className="container" style={{ maxWidth: 'calc(820px + 2 * var(--gutter))' }}>
           <h2 id="formulario-titulo" style={{ marginBottom: 24 }}>Envie uma mensagem</h2>
           <Suspense fallback={<p>Carregando formulário…</p>}>
-            <ContactForm demoMode={flags.demoMode} />
+            <ContactForm to={isApproved(company.email) ? company.email.value : null} />
           </Suspense>
         </div>
       </section>

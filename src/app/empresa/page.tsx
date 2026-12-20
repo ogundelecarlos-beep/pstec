@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
-import { Notice, PageHero, PendingBadge, SectionTitle } from '@/components/ui';
+import { PageHero, SectionTitle } from '@/components/ui';
 import { company } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Empresa',
-  description: 'Conheça a PSTEC — Produtos e Serviços Técnicos: posicionamento, estrutura e abordagem de qualidade, em Franco da Rocha — SP.',
+  description: 'Conheça a PSTEC — Produtos e Serviços Técnicos: há 30 anos fornecendo componentes técnicos para transmissão de energia, em Franco da Rocha — SP.',
   alternates: { canonical: '/empresa' },
 };
 
@@ -25,8 +25,8 @@ export default function EmpresaPage() {
           <div className="prose">
             <h2 id="apresentacao">Apresentação</h2>
             <p>
-              A PSTEC fornece componentes técnicos para o contexto industrial e elétrico, com famílias em cobre, alumínio e aço inoxidável,
-              contatos elétricos e componentes para aplicações em seccionadoras e disjuntores.
+              Há 30 anos a PSTEC fornece componentes técnicos para o setor de energia elétrica: conexões e condutores, barramentos,
+              contatos, componentes de acionamento, esferas anticorona e componentes estruturais para seccionadoras e equipamentos de manobra.
             </p>
             <p>
               O atendimento parte da aplicação do cliente: entender a peça, o equipamento e as condições de uso antes de indicar material,
@@ -49,12 +49,8 @@ export default function EmpresaPage() {
                 <dd style={{ margin: 0 }}>{company.city.value}</dd>
               </div>
               <div>
-                <dt style={{ fontWeight: 600, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>Razão social e CNPJ</dt>
-                <dd style={{ margin: 0 }}><PendingBadge>Em validação</PendingBadge></dd>
-              </div>
-              <div>
-                <dt style={{ fontWeight: 600, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>História e tempo de mercado</dt>
-                <dd style={{ margin: 0 }}><PendingBadge>Aguardando informações da PSTEC</PendingBadge></dd>
+                <dt style={{ fontWeight: 600, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>Tempo de mercado</dt>
+                <dd style={{ margin: 0 }}>{company.yearsInMarket.value} anos</dd>
               </div>
             </dl>
           </div>
@@ -84,27 +80,6 @@ export default function EmpresaPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="estrutura-qualidade">
-        <div className="container split">
-          <div>
-            <SectionTitle id="estrutura-qualidade" eyebrow="Estrutura e qualidade" title="Evidências reais da operação" />
-            <p style={{ color: 'var(--text-secondary)' }}>
-              Fotos de equipamentos, vídeos de automações internas e informações de qualidade serão publicados conforme o material for
-              aprovado pela PSTEC.
-            </p>
-            <div className="btn-row" style={{ marginTop: 24 }}>
-              <Link href="/estrutura" className="btn btn--secondary">Ver estrutura</Link>
-              <Link href="/qualidade" className="btn btn--ghost">Qualidade</Link>
-            </div>
-          </div>
-          <Notice tone="info" title="Sem indicadores inventados">
-            <p>
-              Números de anos de mercado, clientes atendidos, capacidade produtiva ou certificações só serão exibidos após confirmação
-              documental.
-            </p>
-          </Notice>
-        </div>
-      </section>
     </>
   );
 }

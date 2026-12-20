@@ -8,7 +8,7 @@ import { TraceDivider } from '@/components/Motion';
 import { ProductCatalog } from '@/components/ProductCatalog';
 import { SealsSection } from '@/components/SealsSection';
 import { SectorsSection } from '@/components/SectorsSection';
-import { PendingBadge, SectionTitle } from '@/components/ui';
+import { SectionTitle } from '@/components/ui';
 import { families, products } from '@/content/products';
 import { services } from '@/content/services';
 import { company } from '@/content/site';
@@ -70,16 +70,16 @@ export default function Home() {
             id="produtos"
             eyebrow="Produtos"
             title="Famílias de componentes"
-            lead="Catálogo demonstrativo organizado por material e aplicação. Abra a visualização rápida ou a ficha completa."
+            lead="Peças fabricadas pela PSTEC, organizadas por família. Abra a visualização rápida ou a ficha completa."
             action={
               <Link href="/produtos" className="btn btn--secondary">
                 Ver catálogo completo
               </Link>
             }
           />
-          <ProductCatalog products={products.slice(0, 4)} families={families} showFilters={false} headingLevel="h3" gridClass="grid--4" />
+          <ProductCatalog products={products.filter((p) => p.image.src !== null).slice(0, 4)} families={families} showFilters={false} headingLevel="h3" gridClass="grid--4" />
           <p className="action-note" style={{ marginTop: 20 }}>
-            Fotos reais enviadas pela PSTEC, tratadas digitalmente. Serão substituídas por fotos profissionais das peças.
+            Imagens enviadas pela PSTEC. Nomes técnicos, materiais e aplicações ainda em confirmação.
           </p>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Home() {
             id="servicos"
             eyebrow="Serviços técnicos"
             title="Atendimento técnico para entender a necessidade de cada aplicação"
-            lead="Os itens abaixo serão detalhados conforme o escopo confirmado pela PSTEC."
+            lead="Da especificação ao fornecimento, a equipe da PSTEC acompanha cada aplicação."
           />
           <div className="grid grid--4">
             {services.map((s, i) => (
@@ -99,7 +99,6 @@ export default function Home() {
                 <span className="card__icon"><Icon name={serviceIcons[i % serviceIcons.length]} /></span>
                 <h3>{s.title}</h3>
                 <p>{s.summary}</p>
-                {s.note && <div><PendingBadge>{s.note}</PendingBadge></div>}
               </article>
             ))}
           </div>

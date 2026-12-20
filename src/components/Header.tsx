@@ -108,11 +108,6 @@ export function Header() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/qualidade" className="nav-link" aria-current={isCurrent(pathname, '/qualidade') ? 'page' : undefined} onClick={() => setOpen(false)}>
-                  Qualidade
-                </Link>
-              </li>
             </ul>
           </nav>
           <div className="mobile-menu__cta">

@@ -1,6 +1,5 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
 import { useRef, useState, type FormEvent } from 'react';
 import { Icon } from './Icon';
 
@@ -41,14 +40,14 @@ function validate(v: Values): Errors {
 /**
  * Pedido de contato. A PSTEC prefere ser contatada a receber pedidos pelo
  * site: não há seleção de produto nem item na solicitação.
+ * Sem servidor de envio: ao enviar, abre o aplicativo de e-mail do visitante
+ * com a mensagem pronta para o e-mail comercial da PSTEC.
  */
-export function ContactForm({ demoMode }: { demoMode: boolean }) {
-  const params = useSearchParams();
+export function ContactForm({ to }: { to: string | null }) {
   const [values, setValues] = useState<Values>({ nome: '', empresa: '', email: '', telefone: '', mensagem: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
-  const viaWhatsapp = params.get('canal') === 'whatsapp';
 
   const set = (k: keyof Values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -67,10 +66,24 @@ export function ContactForm({ demoMode }: { demoMode: boolean }) {
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    setState('loading');
-    // Modo demonstração: nada é enviado nem registrado.
-    await new Promise((r) => setTimeout(r, 700));
-    setState(demoMode ? 'done' : 'error');
+    if (!to) {
+      setState('error');
+      return;
+    }
+    const empresa = values.empresa.trim();
+    const telefone = values.telefone.trim();
+    const lines = [
+      `Nome: ${values.nome.trim()}`,
+      ...(empresa ? [`Empresa: ${empresa}`] : []),
+      `E-mail: ${values.email.trim()}`,
+      ...(telefone ? [`Telefone: ${telefone}`] : []),
+      '',
+      values.mensagem.trim(),
+    ];
+    const subject = `Contato pelo site — ${values.nome.trim()}${empresa ? ` (${empresa})` : ''}`;
+    const body = lines.join('\n');
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setState('done');
   }
 
   const describe = (k: keyof Values, hint?: string) =>
@@ -87,21 +100,7 @@ export function ContactForm({ demoMode }: { demoMode: boolean }) {
   const errorCount = Object.values(errors).filter(Boolean).length;
 
   return (
-    <form ref={formRef} className="form" noValidate onSubmit={onSubmit} aria-label="Pedido de contato" aria-describedby={demoMode ? 'form-aviso' : undefined}>
-      {viaWhatsapp && (
-        <div className="notice notice--info" role="note">
-          <Icon name="whatsapp" />
-          <p>Canal de WhatsApp em configuração. Enquanto isso, envie sua solicitação por este formulário.</p>
-        </div>
-      )}
-      {demoMode && (
-        <div className="notice" id="form-aviso">
-          <Icon name="info" />
-          <p>
-            <strong>Modo de demonstração.</strong> Este formulário valida os dados, mas não envia nem armazena nenhuma informação.
-          </p>
-        </div>
-      )}
+    <form ref={formRef} className="form" noValidate onSubmit={onSubmit} aria-label="Pedido de contato">
 
       <div className="form__row form__row--2">
         <div className="field">
@@ -145,12 +144,12 @@ export function ContactForm({ demoMode }: { demoMode: boolean }) {
         {err('mensagem')}
       </div>
 
-      <p className="hint">Anexos técnicos não são recebidos nesta versão. Se houver desenho, mencione na mensagem.</p>
+      <p className="hint">Ao enviar, seu aplicativo de e-mail abre com a mensagem pronta. Se tiver desenho técnico, anexe ao e-mail.</p>
 
       <div>
         <button type="submit" className={`btn btn--primary${state === 'loading' ? ' is-loading' : ''}`} aria-disabled={state === 'loading'}>
           {state === 'loading' ? <span className="spinner" aria-hidden="true" /> : <Icon name="check" />}
-          {state === 'loading' ? 'Verificando…' : demoMode ? 'Testar solicitação' : 'Enviar solicitação'}
+          {state === 'loading' ? 'Abrindo…' : 'Enviar mensagem'}
         </button>
       </div>
 
@@ -161,13 +160,13 @@ export function ContactForm({ demoMode }: { demoMode: boolean }) {
               <circle cx="12" cy="12" r="10" strokeWidth="1.6" opacity=".35" />
               <path d="M7 12.5l3.2 3.2L17 9" pathLength={1} />
             </svg>
-            <p>Demonstração concluída. Nenhuma mensagem foi enviada.</p>
+            <p>Sua mensagem foi aberta no aplicativo de e-mail — é só confirmar o envio.{to ? <> Se nada abriu, escreva para <a href={`mailto:${to}`}>{to}</a>.</> : null}</p>
           </div>
         )}
         {state === 'error' && (
           <div className="form-status form-status--error">
             <Icon name="alert" />
-            <p>O envio real ainda não está configurado. Nenhuma mensagem foi enviada.</p>
+            <p>Não foi possível abrir o e-mail. Use os canais de atendimento abaixo.</p>
           </div>
         )}
         {state === 'idle' && errorCount > 0 && (

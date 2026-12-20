@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
@@ -12,7 +12,9 @@ import { ReadingProgress } from '@/components/Motion';
 import { flags, siteUrl } from '@/content/site';
 import { whatsappUrl } from '@/lib/channels';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+// Mesma fonte variável Inter (subset latino), preservada do build anterior.
+// Hospedagem local evita dependência do Google Fonts durante o next build.
+const inter = localFont({ src: './fonts/inter-latin.woff2', weight: '100 900', style: 'normal', display: 'swap', variable: '--font-inter', adjustFontFallback: 'Arial' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -53,11 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
-        <div className="proto-bar" role="note">
-          <div className="container">
-            <strong>Protótipo de apresentação.</strong> Dados, imagens e referências em validação com a PSTEC.
-          </div>
-        </div>
         <Header />
         <main id="conteudo" tabIndex={-1}>
           {children}

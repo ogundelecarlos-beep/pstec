@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
@@ -39,16 +38,6 @@ export function FloatingWhatsApp({ href }: { href: string | null }) {
       </a>
     );
   }
-  return (
-    <Link
-      className={cls}
-      href="/contato?canal=whatsapp#formulario"
-      aria-label="Falar com a PSTEC pelo WhatsApp — canal em configuração, abre o formulário de contato"
-      aria-hidden={hidden}
-      tabIndex={hidden ? -1 : undefined}
-    >
-      <Icon name="whatsapp" />
-      <span className="fab__text" aria-hidden="true">WhatsApp</span>
-    </Link>
-  );
+  // Sem número de WhatsApp aprovado, o botão flutuante não aparece.
+  return null;
 }

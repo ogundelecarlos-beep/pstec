@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Product } from '@/content/types';
 import { Icon } from './Icon';
+import { ProductPhotoPlaceholder } from './ProductPhotoPlaceholder';
 
 const ZOOM_STEPS = [1, 1.5, 2, 2.5];
 
@@ -48,7 +49,7 @@ export function QuickView({
   return (
     <dialog ref={ref} className="drawer" aria-labelledby="qv-title" onClose={handleClose}>
       <div className="drawer__head">
-        <p>{familyLabel}</p>
+        <p>Peça {product.code} · {product.category || familyLabel}</p>
         <button type="button" className="modal__close" onClick={() => ref.current?.close()} autoFocus>
           <Icon name="close" />
           Fechar
@@ -59,22 +60,25 @@ export function QuickView({
 
         <figure style={{ margin: 0, display: 'grid', gap: 8 }}>
           <div className={`zoom-frame${isDrawing ? ' zoom-frame--light' : ''}`}>
-            <span className="media__label badge badge--dark" style={{ zIndex: 2 }}>
-              <Icon name={isDrawing ? 'image' : 'info'} />
-              {media.label}
-            </span>
-            {media.src && <img src={media.src} alt={media.alt} width={media.width} height={media.height} style={{ transform: `scale(${scale})` }} />}
+            {media.src && media.kind !== 'foto-real-aprovada' && (
+              <span className="media__label badge badge--dark" style={{ zIndex: 2 }}>
+                <Icon name="image" />
+                {media.label}
+              </span>
+            )}
+            {media.src ? <img src={media.src} alt={media.alt} width={media.width} height={media.height} style={{ transform: `scale(${scale})` }} /> : <ProductPhotoPlaceholder label={media.label} />}
           </div>
-          <div className="zoom-controls">
+          {media.src && <div className="zoom-controls">
             <button type="button" onClick={() => setZoom((z) => Math.max(0, z - 1))} disabled={zoom === 0} aria-label="Diminuir zoom">−</button>
             <output aria-live="polite">{Math.round(scale * 100)}%</output>
             <button type="button" onClick={() => setZoom((z) => Math.min(ZOOM_STEPS.length - 1, z + 1))} disabled={zoom === ZOOM_STEPS.length - 1} aria-label="Aumentar zoom">+</button>
-            <span className="hint">Zoom limitado a 250%. {isDrawing ? 'Ilustração sem medidas reais.' : 'Foto real de baixa resolução, tratada digitalmente.'}</span>
-          </div>
+            <span className="hint">Zoom até 250%.</span>
+          </div>}
         </figure>
 
         <p style={{ color: 'var(--text-secondary)' }}>{product.description}</p>
-        <p className="hint">Especificações técnicas sob consulta — validar com a equipe da PSTEC.</p>
+        {product.marking?.value && <p><strong>Código / marcação:</strong> {product.marking.value}</p>}
+        <p className="hint"><strong>Validação técnica:</strong> {product.reviewNote}</p>
       </div>
       <div className="drawer__foot">
         <Link href={"/contato#formulario"} className="btn btn--primary btn--block btn--shine">

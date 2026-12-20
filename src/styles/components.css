@@ -372,6 +372,12 @@ textarea.input { min-height: 140px; resize: vertical; }
 .photo-frame { background: #1f3354; }
 .photo-frame img { max-height: 560px; width: 100%; height: auto; object-fit: contain; }
 .photo-frame figcaption { padding: var(--s-3); background: var(--surface); }
+.product-photo-placeholder { display: grid; place-content: center; justify-items: center; gap: 10px; width: 100%; height: 100%; min-height: 180px; padding: 24px; background: #edf2f5; color: #526170; text-align: center; font-weight: 600; }
+.product-photo-placeholder svg { width: 38px; height: 38px; }
+.photo-frame .product-photo-placeholder { min-height: 280px; aspect-ratio: 4 / 3; }
+.exploded__specs { display: grid; gap: 4px; margin-top: 20px; }
+.exploded__specs dt { font-weight: 700; }
+.exploded__specs dd { margin: 0 0 12px; color: var(--text-secondary); }
 .photo-pair { align-items: start; display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .photo-pair { grid-template-columns: 3fr 2fr; } }
 

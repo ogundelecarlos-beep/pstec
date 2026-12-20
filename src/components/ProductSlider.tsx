@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 
-export type SlideItem = { slug: string; name: string; family: string; src: string; alt: string };
+export type SlideItem = { slug: string; name: string; family: string; src: string; alt: string; label?: string; wide?: boolean };
 
 /** Velocidade da faixa em px/s: devagar por padrão, mais lenta sob o mouse. */
 const SPEED = 28;
@@ -163,10 +163,11 @@ export function ProductSlider({ items }: { items: SlideItem[] }) {
                   draggable={false}
                   onFocus={(e) => onFocusCard(e.currentTarget)}
                 >
-                  <img src={item.src} alt={clone ? '' : item.alt} draggable={false} loading={copy === 0 ? 'eager' : 'lazy'} />
+                  <img className={item.wide ? 'is-wide' : undefined} src={item.src} alt={clone ? '' : item.alt} draggable={false} loading={copy === 0 ? 'eager' : 'lazy'} />
                   <span className="pslider__meta">
                     <span className="pslider__family">{item.family}</span>
                     <span className="pslider__name">{item.name}</span>
+                    {item.label && <span className="pslider__hint">{item.label}</span>}
                     <span className="pslider__go">
                       Ver peça
                       <Icon name="arrow" />
@@ -181,7 +182,7 @@ export function ProductSlider({ items }: { items: SlideItem[] }) {
       <div className="pslider__bar">
         <p className="pslider__hint">
           <Icon name="info" />
-          Arraste para navegar · clique na foto para ver a peça. Fotos reais enviadas pela PSTEC, tratadas digitalmente.
+          Arraste para navegar · clique na imagem para ver a peça.
         </p>
         <button type="button" className="pslider__toggle" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
           {paused ? 'Iniciar movimento' : 'Pausar movimento'}

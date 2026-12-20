@@ -1,5 +1,6 @@
-// Tratamento digital das fotos recebidas no briefing (baixa resolução).
-// Recorta cada peça, reduz ruído, amplia 3x, corrige tons e aplica nitidez.
+// Tratamento das imagens antigas do briefing e dos PNGs consolidados de dez/2026.
+// As novas imagens de estúdio e as vistas explodidas são convertidas sem recorte
+// ou alteração de conteúdo, preservando as anotações e a composição original.
 // Uso: npm run media
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
@@ -31,4 +32,29 @@ for (const j of jobs) {
     .webp({ quality: 82 })
     .toFile(`${OUT}/${j.out}.webp`);
   console.log(j.out, info.width, info.height, `${Math.round(info.size / 1024)} KB`);
+}
+
+const partsOut = `${OUT}/pecas`;
+mkdirSync(partsOut, { recursive: true });
+
+// PEÇAS 01–04: fotos pendentes, sem gerar imagens fictícias.
+// PEÇAS 05–07: somente a vista explodida é substituída por estes PNGs;
+// as imagens principais pré-existentes permanecem como apoio a confirmar.
+const parts = [
+  { src: 'Esfera Anticorona_ Vista Explodida.png', out: 'esfera-anticorona-vista-explodida' },
+  { src: 'Peça 06_ Eixo com Alavanca.png', out: 'eixo-alavanca-acionamento-vista-explodida' },
+  { src: 'Contato Elétrico Tipo Garra_ Vista Explodida.png', out: 'contato-garra-base-roscada-vista-explodida' },
+  { src: 'Presilhas metálicas em múltiplas vistas.png', out: 'lamina-elastica-contato' },
+  { src: 'Conector flexível de cobre laminado em S.png', out: 'conexao-flexivel-laminada' },
+  { src: 'Suporte de Cobre Usinado em Estúdio.png', out: 'placa-condutora-recortes' },
+  { src: 'Conector metálico curvo com quatro furos.png', out: 'conexao-compensacao-dilatacao' },
+  { src: 'Conector de barramento laminado em S.png', out: 'conexao-laminada-s' },
+];
+
+for (const part of parts) {
+  const info = await sharp(`${SRC}/${part.src}`)
+    .resize({ width: 1400, height: 1400, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 88 })
+    .toFile(`${partsOut}/${part.out}.webp`);
+  console.log(part.out, info.width, info.height, `${Math.round(info.size / 1024)} KB`);
 }

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
-import { Notice, PageHero, PendingBadge, StatusBadge } from '@/components/ui';
+import { PageHero } from '@/components/ui';
 import { services } from '@/content/services';
 
 export const metadata: Metadata = {
   title: 'Serviços',
-  description: 'Serviços técnicos da PSTEC: atendimento na especificação e fornecimento de componentes conforme a aplicação. Escopo em validação.',
+  description: 'Serviços técnicos da PSTEC: atendimento na especificação, fabricação conforme desenho ou amostra, componentes de reposição e acabamento.',
   alternates: { canonical: '/servicos' },
 };
 
@@ -19,23 +19,16 @@ export default function ServicosPage() {
         crumbs={[{ href: '/', label: 'Início' }, { label: 'Serviços' }]}
         eyebrow="Serviços técnicos"
         title="Atendimento técnico para entender a necessidade de cada aplicação"
-        lead="Descrições conservadoras enquanto o escopo de cada serviço é confirmado com a PSTEC."
+        lead="Da especificação ao fornecimento: a equipe da PSTEC entende a aplicação e indica o melhor caminho para cada componente."
       />
       <section className="section">
         <div className="container">
-          <div style={{ marginBottom: 32 }}>
-            <Notice>
-              Esta página não anuncia automação industrial, manutenção em campo, usinagem, ensaios ou engenharia de projetos. Esses itens só
-              serão incluídos se confirmados pela empresa.
-            </Notice>
-          </div>
           <div className="grid grid--2">
             {services.map((s, i) => (
               <article key={s.id} className="card card--plain">
                 <span className="card__icon"><Icon name={icons[i % icons.length]} /></span>
                 <h2 style={{ fontSize: 'var(--h3)', color: 'var(--text-primary)' }}>{s.title}</h2>
                 <p>{s.summary}</p>
-                <div>{s.note ? <PendingBadge>{s.note}</PendingBadge> : <StatusBadge status={s.scopeStatus}>Proposta de texto</StatusBadge>}</div>
               </article>
             ))}
           </div>

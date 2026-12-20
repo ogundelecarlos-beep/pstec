@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { company, displayable, isApproved } from '@/content/site';
+import { company, displayable } from '@/content/site';
 import { mainNav } from './navigation';
 
 export function Footer() {
@@ -32,21 +32,20 @@ export function Footer() {
           <div>
             <p className="footer-title">Institucional</p>
             <ul className="footer-list">
-              <li><Link href="/qualidade">Qualidade</Link></li>
               <li><Link href="/privacidade">Privacidade</Link></li>
               <li><Link href="/contato#formulario">Fale com a PSTEC</Link></li>
             </ul>
           </div>
           <div>
             <p className="footer-title">Contato</p>
-            <p>{company.city.value}</p>
-            {email && <p style={{ marginTop: 8 }}>{email} {!isApproved(company.email) && <small>(a confirmar)</small>}</p>}
-            {phone && <p style={{ marginTop: 4 }}>{phone} {!isApproved(company.phone) && <small>(a confirmar)</small>}</p>}
+            <p>{company.street.value}, {company.number.value} — {company.district.value}</p>
+            <p>{company.city.value} — CEP {company.zip.value}</p>
+            {email && <p style={{ marginTop: 8 }}>{email}</p>}
+            {phone && <p style={{ marginTop: 4 }}>{phone}</p>}
           </div>
         </div>
         <div className="footer-bottom">
           <p>© {year} PSTEC — Produtos e Serviços Técnicos.</p>
-          <p>Protótipo de apresentação. Conteúdo, dados cadastrais e imagens em validação.</p>
         </div>
       </div>
     </footer>

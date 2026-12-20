@@ -19,11 +19,12 @@ export type Field<T> = {
 };
 
 export type ProductFamilyId =
-  | 'cobre'
-  | 'aluminio'
-  | 'aco-inox'
+  | 'conexoes'
+  | 'barramentos'
   | 'contatos'
-  | 'seccionadoras-disjuntores';
+  | 'acionamento'
+  | 'campo-eletrico'
+  | 'estruturais';
 
 export type ProductFamily = {
   id: ProductFamilyId;
@@ -49,22 +50,43 @@ export type MediaAsset = {
   caption?: string;
 };
 
+/** Vista explodida enviada pela PSTEC (ilustrativa). */
+export type ExplodedView = {
+  image: MediaAsset;
+  /** Componentes nomeados na vista. */
+  components: string[];
+  /** Especificações ilustrativas, separadas da ficha técnica principal. */
+  materialNote: string;
+  function: string;
+  application: string;
+};
+
 export type Product = {
   slug: string;
+  /** Numeração da peça na lista enviada pela PSTEC (ex.: '01'). */
+  code: string;
   name: string;
   family: ProductFamilyId;
+  /** Categoria técnica informada; a família continua a agrupar os filtros. */
+  category: string;
+  /** Indica quando a função informada é provável, não confirmada. */
+  probableFunction?: boolean;
   summary: string;
   description: string;
-  /** Ilustração técnica usada nos cards e no topo da ficha. */
+  /** Imagem principal usada nos cards, no slider e no topo da ficha. */
   image: MediaAsset;
-  /** Registro fotográfico recebido (tratado digitalmente), quando houver. */
-  photo?: MediaAsset;
+  exploded?: ExplodedView;
+  /** Códigos ou marcações visíveis na peça. */
+  marking?: Field<string>;
   materials: Field<string[]>;
-  application: Field<string>;
-  process: Field<string>;
+  function: Field<string>;
+  features: Field<string[]>;
+  applications: Field<string[]>;
   dimensions: Field<string>;
   finish: Field<string>;
   technicalDocument: Field<string>;
+  /** “Observação” enviada pela PSTEC: o que ainda depende de confirmação. */
+  reviewNote: string;
   status: ContentStatus;
   keywords: string[];
 };

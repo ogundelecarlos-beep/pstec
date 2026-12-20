@@ -1,6 +1,6 @@
 import { sectors } from '@/content/sectors';
 import { FacilityArt } from './art/FacilityArt';
-import { PendingBadge, SectionTitle } from './ui';
+import { SectionTitle } from './ui';
 
 /**
  * Setores da produção em cartões, cada um com o recorte do seu desenho
@@ -39,8 +39,7 @@ export function SectorsSection({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 
           ))}
         </ol>
         <p className="sectors-note">
-          <PendingBadge>Setores e descrições a confirmar pela PSTEC</PendingBadge>
-          Desenhos ilustrativos — não retratam as instalações reais.
+          Desenhos ilustrativos.
         </p>
       </div>
     </section>

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { ContentStatus, MediaAsset } from '@/content/types';
 import { statusLabel } from '@/content/site';
 import { Icon } from './Icon';
+import { ProductPhotoPlaceholder } from './ProductPhotoPlaceholder';
 
 export function SectionTitle({
   eyebrow,
@@ -75,7 +76,7 @@ export function MediaFigure({
 }) {
   return (
     <figure className={`media${contain ? ' media--contain' : ''} ${className}`}>
-      {media.kind !== 'foto-real-aprovada' && (
+      {media.src && media.kind !== 'foto-real-aprovada' && (
         <span className="media__label badge badge--dark">
           <Icon name={media.kind === 'ilustracao' ? 'image' : 'info'} />
           {media.label}
@@ -91,7 +92,7 @@ export function MediaFigure({
           priority={priority}
           unoptimized={media.src.endsWith('.svg')}
         />
-      ) : null}
+      ) : <ProductPhotoPlaceholder label={media.label} />}
       {showCaption && media.caption && <figcaption>{media.caption}</figcaption>}
     </figure>
   );

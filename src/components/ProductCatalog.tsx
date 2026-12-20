@@ -61,7 +61,7 @@ export function ProductCatalog({
     return products.filter((p) => {
       if (family !== 'todas' && p.family !== family) return false;
       if (!q) return true;
-      const hay = normalize([p.name, p.summary, p.description, ...p.keywords].join(' '));
+      const hay = normalize([`peça ${p.code}`, p.name, p.category, p.summary, p.description, p.marking?.value ?? '', ...p.keywords].join(' '));
       return q.split(/\s+/).every((term) => hay.includes(term));
     });
   }, [products, query, family]);
@@ -107,7 +107,7 @@ export function ProductCatalog({
         <>
           <div className="filters" role="search" aria-label="Filtrar catálogo">
             <div className="field">
-              <label htmlFor="busca">Buscar por nome ou descrição</label>
+              <label htmlFor="busca">Buscar por nome, descrição ou código</label>
               <input
                 ref={searchRef}
                 id="busca"
@@ -122,11 +122,11 @@ export function ProductCatalog({
                 autoComplete="off"
                 aria-describedby="busca-dica"
               />
-              <span id="busca-dica" className="hint">Ex.: cordoalha, barra, contato</span>
+              <span id="busca-dica" className="hint">Ex.: cordoalha, jumper, contato</span>
             </div>
             <div>
               <p id="familia-label" style={{ fontWeight: 600, marginBottom: 6 }}>
-                Família / material
+                Família
               </p>
               <div className="chip-group" role="group" aria-labelledby="familia-label">
                 <button type="button" className="chip" aria-pressed={family === 'todas'} onClick={() => chooseFamily('todas')}>
