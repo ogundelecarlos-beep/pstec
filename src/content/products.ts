@@ -125,7 +125,7 @@ export const products: Product[] = [
     summary: 'Alojamento, sustentação e fixação de componentes mecânicos e eletromecânicos.',
     description:
       'Carcaça metálica com estrutura soldada, flanges usinadas e furações destinadas à montagem e integração de componentes em equipamentos industriais.',
-    image: awaitingPhoto('carcaca-flangeada-aluminio', 'carcaça flangeada de alumínio'),
+    image: photo('carcaca-flangeada-aluminio', 1400, 933, 'Carcaça flangeada de alumínio', 'Imagem de apoio — a confirmar'),
     materials: given(['Alumínio']),
     function: given('Alojamento, sustentação e fixação de componentes mecânicos e eletromecânicos.'),
     features: given(['Estrutura soldada', 'Flanges usinadas', 'Furações para montagem e integração de componentes']),
@@ -144,7 +144,7 @@ export const products: Product[] = [
     summary: 'Conexão elétrica entre dois pontos, garantindo a continuidade do circuito.',
     description:
       'Conexão metálica composta por duas lâminas condutoras sobrepostas, com corpo levemente curvado e extremidades dobradas para integração aos pontos de contato elétrico.',
-    image: awaitingPhoto('conexao-jumper', 'conexão jumper'),
+    image: photo('conexao-jumper', 1400, 1400, 'Conexão jumper', 'Imagem de apoio — a confirmar'),
     marking: given('Código de identificação 620.712736 · código adicional 5-02-00799'),
     materials: given(['Cobre']),
     function: given('Estabelecer a conexão elétrica entre dois pontos, permitindo a passagem de corrente e garantindo a continuidade do circuito.'),
@@ -167,7 +167,7 @@ export const products: Product[] = [
     summary: 'Conduz corrente entre componentes permitindo movimentações mecânicas e absorção de vibrações.',
     description:
       'Condutor flexível composto por fios metálicos encordoados, com terminais tipo olhal e um furo de fixação em cada extremidade.',
-    image: awaitingPhoto('conexao-flexivel-cordoalha', 'conexão flexível de cordoalha'),
+    image: photo('conexao-flexivel-cordoalha', 1400, 416, 'Conexão flexível de cordoalha', 'Imagem de apoio — a confirmar'),
     marking: given('Marcação do terminal: ES-240'),
     materials: given(['Cobre estanhado']),
     function: given('Conduzir corrente elétrica entre componentes, permitindo movimentações mecânicas e absorção de vibrações.'),
@@ -188,7 +188,7 @@ export const products: Product[] = [
     // A descrição recebida termina em “e dois”; conservar o trecho sem completar por inferência.
     description:
       'Condutor flexível constituído por fios metálicos trançados, com terminais planos prensados e dois [INCOMPLETO — pendente de confirmação].',
-    image: awaitingPhoto('conexao-flexivel-malha-trancada', 'conexão flexível de malha trançada'),
+    image: photo('conexao-flexivel-malha-trancada', 1400, 426, 'Conexão flexível de malha trançada', 'Imagem de apoio — a confirmar'),
     materials: given(['Cobre estanhado']),
     function: given('Garantir a continuidade elétrica entre componentes, acomodando vibrações, movimentações mecânicas e dilatações térmicas.'),
     features: given(['Fios metálicos trançados', 'Terminais planos prensados']),
